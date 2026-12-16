@@ -27,7 +27,7 @@ Para verla en el computador basta abrir `index.html` en el navegador. Flechas pa
 Los cinco puntos de control llevan el mismo número y color en el esquema, en el recorrido y en las preguntas de la Parte 2:
 
 1. La librería · contexto de uso
-2. La librería · estilo gráfico
+2. La librería · estilo visual
 3. Cada pictograma · comprender
 4. Cada pictograma · componer
 5. Cada pictograma · producir
