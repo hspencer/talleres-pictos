@@ -1,61 +1,52 @@
-# Talleres PICTOS.net
+# Sesiones PICTOS.net
 
-Repositorio de la segunda fase empírica del estudio doctoral *De la intención comunicativa al pictograma accesible: diseño de herramientas generativas para la práctica profesional de la CAA*, conducido por Herbert Spencer González en Auckland University of Technology (AUT, Nueva Zelanda), código ético AUTEC 25/44.
+Presentación de las sesiones de diseño participativo con [PICTOS.net](https://pictos.net) (AUTEC 25/44, Etapa 2). Se publica en [talleres.pictos.net](https://talleres.pictos.net).
 
-Esta carpeta concentra el material operativo de los talleres que se realizan en Chile entre mayo y julio de 2026, así como los documentos de difusión pública y la trazabilidad del trabajo con cada participante.
+- Sesión 1: lunes 21 de diciembre de 2026, 17:00 a 19:30
+- Sesión 2: viernes 15 de enero de 2027
 
-## Estructura del repositorio
+## Qué hay aquí
 
-```mermaid
-flowchart TB
-    R["talleres-pictos/"]
-    R --> P["protocolo/"]
-    R --> M["materiales-participantes/"]
-    R --> G["guion-facilitador/"]
-    R --> S["sesiones/"]
-    R --> RM["roadmap/"]
-    R --> Web["index.html<br/>(presentación pública)"]
-    R --> Tut["tutorial-caa-chile.md<br/>(tutorial de uso)"]
-    P --> P1["protocolo-talleres.md"]
-    M --> M1["hoja-informativa.md"]
-    M --> M2["formulario-consentimiento.md"]
-    G --> G1["guion-taller.md"]
-    S --> S1["registro-talleres.md"]
-    S --> Sn["taller-NN/<br/>(notas, librerías,<br/>transcripción)"]
-    RM --> RM1["plantilla-entrada.md"]
-    RM --> RMn["entrada-NN.md"]
-```
+| Archivo | Qué es |
+|---|---|
+| `index.html` | La presentación (reveal.js, cargado desde CDN). Todo el texto y los estilos están en este archivo. |
+| `pictos-logo.svg` | Logo de la portada y el cierre. |
+| `img/` | Pantallazos de PICTOS.net que usa el recorrido. |
+| `CNAME` | Dominio de GitHub Pages. |
 
-### Documentos principales
+Para verla en el computador basta abrir `index.html` en el navegador. Flechas para avanzar, `F` para pantalla completa, `Esc` para ver todas las láminas.
 
-- **`protocolo/protocolo-talleres.md`**: documento que describe el estudio en castellano con un registro accesible para participantes. Es la fuente de verdad metodológica de la fase 2.
+## Estructura
 
-- **`materiales-participantes/hoja-informativa.md`** y **`formulario-consentimiento.md`**: documentos que reciben las personas invitadas a participar antes de cada taller.
+**Parte 1 · Conocer la herramienta.** Portada, acuerdos, de qué se trata la sesión, el caso, el plan, el esquema de los cinco puntos de control, un recorrido con un pantallazo por punto, la demostración en vivo, la persona inventada, el encargo y las tres preguntas guía.
 
-- **`guion-facilitador/guion-taller.md`**: documento operativo del investigador-facilitador. No se reparte a participantes; ordena la conducción de cada encuentro.
+**Pausa.**
 
-- **`sesiones/`**: una subcarpeta por taller realizado, con sus notas, librerías de trabajo, transcripciones y materiales asociados. El archivo `registro-talleres.md` lleva el índice de los talleres realizados.
+**Parte 2 · Conversación.** Apertura, relatos, una pregunta por cada punto de control, la pregunta de cierre, la revisión de una librería, la activación y el cierre.
 
-- **`roadmap/`**: una entrada por taller con las modificaciones acordadas, los ítems para iteraciones futuras y los ítems descartados. Es el componente público y exegético del estudio.
+Los cinco puntos de control llevan el mismo número y color en el esquema, en el recorrido y en las preguntas de la Parte 2:
 
-- **`index.html`** y `tutorial-caa-chile.md`: materiales de difusión pública del proyecto, accesibles en `https://talleres.pictos.net`.
+1. La librería · contexto de uso
+2. La librería · estilo gráfico
+3. Cada pictograma · comprender
+4. Cada pictograma · componer
+5. Cada pictograma · producir
 
-## Cómo se usa este repositorio
+## Pantallazos
 
-Para participantes potenciales: la página pública en `https://talleres.pictos.net` introduce el proyecto y conduce a un formulario de inscripción. Una vez confirmada la participación, se envía por correo la hoja informativa y el formulario de consentimiento.
+| Archivo | Lámina | Estado |
+|---|---|---|
+| `img/01-contexto-de-uso.webp` | La librería (puntos 1 y 2): configuración con el contexto de uso y el estilo | listo |
+| `img/03-comprender.png` | Punto 3 · Comprender | listo |
+| `img/04-componer.png` | Punto 4 · Componer | listo |
+| `img/05-producir.png` | Punto 5 · Producir | **pendiente** |
 
-Para investigadores e investigadoras que quieran conocer la metodología: el documento de partida es `protocolo/protocolo-talleres.md`. Si interesa el detalle operativo de cada encuentro, el documento es `guion-facilitador/guion-taller.md`.
+El que falta, `img/05-producir.png`, debe mostrar el pictograma ya vectorizado y abierto en el editor, con una parte seleccionada, y los botones de volver a generar y de vectorizar. Mientras no exista, la lámina muestra una nota de "pantallazo pendiente"; basta guardarlo en `img/` con ese nombre exacto y la nota desaparece sola.
 
-Para colaboradores del proyecto PICTOS.net: las entradas en `roadmap/` documentan, taller a taller, qué modificaciones de la herramienta surgieron del trabajo con profesionales y cuál es su estado de implementación. Estas entradas se reflejan en los issues y commits del repositorio principal del provotipo, en `https://github.com/hspencer/pictos-net`.
+El marco del pantallazo es de proporción 4:3 y la imagen se ajusta completa adentro. Para reemplazar uno, se guarda el archivo nuevo con el mismo nombre.
 
-## Sobre el provotipo
+Frase de la demostración: «Antes de cruzar la calle mira para ambos lados para asegurarte que no vengan vehículos».
 
-PICTOS.net es la herramienta generativa de pictogramas que sirve simultáneamente como objeto de estudio y como material de los talleres. Está públicamente disponible en `https://pictos.net` (versión productiva, rama `main` del repositorio) y `https://next.pictos.net` (versión de desarrollo, rama `dev`). Los cambios sugeridos en los talleres se implementan primero en `dev` y, una vez estabilizados, se integran a producción.
+## Una frase, cuatro estilos
 
-## Contacto
-
-Herbert Spencer González — `hspencer@ead.cl`
-
-Sitio del estudio: `https://talleres.pictos.net`
-
-Comité de ética: AUTEC (Auckland University of Technology), código 25/44.
+Después de la lámina de la librería hay una que muestra la frase de la demostración en cuatro estilos (`img/estilo-1-color-plano.jpg`, `img/estilo-2-senaletica.webp`, `img/estilo-3-acuarela.webp`, `img/estilo-4-fotografico.webp`). Cada avance (flecha derecha, espacio o control remoto) cambia el estilo; al cuarto, el siguiente avance pasa a la lámina que sigue. Para agregar o quitar un estilo basta copiar o borrar un `<figure class="fragment">` en esa lámina.

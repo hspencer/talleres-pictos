@@ -3,22 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Talleres PICTOS.net</title>
+  <title>Sesión PICTOS.net · Diseño Participativo</title>
 
-  <!-- Reveal.js core -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
-  <!-- Tipografia Lexend (marca PICTOS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
-    /*
-     * PICTOS.net — Tema visual para Reveal.js
-     * Estilo: tipografia gigante, colores planos, frases cortas
-     * Paleta oficial: purpura #40069e, azul #3b82f6, verde #10b981,
-     *                 naranja #f97316, rosa #ec4899
-     */
-
     :root {
       --p-purple:  #40069e;
       --p-blue:    #3b82f6;
@@ -30,21 +21,19 @@
       --p-light:   #f4f0fb;
     }
 
-    /* ---- Reset & base ---- */
     .reveal,
     .reveal h1, .reveal h2, .reveal h3, .reveal h4,
-    .reveal p, .reveal li, .reveal a {
+    .reveal p, .reveal li, .reveal a,
+    .reveal td, .reveal th {
       font-family: 'Lexend', system-ui, sans-serif;
       text-transform: none;
       text-shadow: none;
       letter-spacing: -0.02em;
     }
 
-    .reveal { color: var(--p-dark); }
+    .reveal { color: var(--p-dark); background: var(--p-dark); }
 
-    .reveal .slides {
-      text-align: left;
-    }
+    .reveal .slides { text-align: left; }
 
     .reveal .slides section {
       padding: 5vh 5vw;
@@ -56,16 +45,12 @@
       justify-content: center;
     }
 
-    /* Fondo full sin franjas blancas */
     .reveal .slide-background-content {
       width: 100% !important;
       height: 100% !important;
     }
-    .reveal {
-      background: var(--p-dark);
-    }
 
-    /* ---- Tipografia gigante (unidades vw para escalar con viewport) ---- */
+    /* --- Typography --- */
     .reveal h1 {
       font-weight: 900;
       font-size: 7vw;
@@ -75,9 +60,9 @@
 
     .reveal h2 {
       font-weight: 900;
-      font-size: 5.5vw;
+      font-size: 5vw;
       line-height: 0.95;
-      margin: 0 0 0.2em;
+      margin: 0 0 0.25em;
     }
 
     .reveal h3 {
@@ -107,7 +92,15 @@
       font-weight: 300;
     }
 
-    /* ---- Fondos planos ---- */
+    .reveal .label {
+      font-weight: 700;
+      font-size: 1.6vw;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3em;
+      display: block;
+    }
+
+    /* --- Backgrounds --- */
     section.purple { background: var(--p-purple); color: var(--p-white); }
     section.blue   { background: var(--p-blue);   color: var(--p-white); }
     section.green  { background: var(--p-green);  color: var(--p-white); }
@@ -117,7 +110,7 @@
     section.light  { background: var(--p-light);  color: var(--p-dark);  }
     section.white  { background: var(--p-white);  color: var(--p-dark);  }
 
-    /* ---- Acento ---- */
+    /* --- Accent colors inline --- */
     .orange { color: var(--p-orange); }
     .green  { color: var(--p-green); }
     .blue   { color: var(--p-blue); }
@@ -125,85 +118,240 @@
     .purple { color: var(--p-purple); }
     .light  { color: var(--p-light); }
 
-    /* ---- Logo inline ---- */
-    .pictos-logo {
-      width: 120px;
-      height: auto;
-      margin-bottom: 0.3em;
-    }
+    /* --- Logo --- */
+    .pictos-logo     { width: 100px; height: auto; margin-bottom: 0.3em; }
+    .pictos-logo-big { width: 180px; height: auto; }
 
-    .pictos-logo-big {
-      width: 200px;
-      height: auto;
-    }
-
-    /* ---- Grid ---- */
+    /* --- Grid --- */
     .row {
       display: flex;
       gap: 3vw;
       align-items: start;
-      margin-top: 16vh;
     }
-
     .row > * { flex: 1; }
 
-    .col-label {
-      font-weight: 800;
-      font-size: 1.8vw;
-      display: block;
-      margin-bottom: 0.5em;
+    /* --- Agreements list --- */
+    .agreements {
+      list-style: none;
+      padding: 0;
+      margin: 0.8em 0 0;
     }
-
-    .col-text {
+    .agreements li {
+      font-size: 2vw;
       font-weight: 400;
-      font-size: 1.5vw;
-      line-height: 1.5;
-      opacity: 0.85;
-      display: block;
+      line-height: 1.4;
+      padding: 0.45em 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      display: flex;
+      align-items: baseline;
+      gap: 0.6em;
+    }
+    .agreements li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--p-purple);
+      margin-top: 0.4em;
     }
 
-    /* ---- Numero de fase ---- */
-    .phase-num {
-      font-weight: 900;
-      font-size: 5vw;
-      line-height: 1;
-      opacity: 0.25;
-      margin-bottom: 0.05em;
-    }
-
-    /* ---- Boton CTA ---- */
-    .cta {
-      display: inline-block;
-      padding: 0.55em 2.2em;
-      border-radius: 100px;
-      font-weight: 800;
-      font-size: 2.5vw;
-      text-decoration: none;
-      transition: transform 0.2s;
+    /* --- Timetable --- */
+    .timetable {
+      font-size: 1.45vw;
+      line-height: 1.6;
       margin-top: 0.6em;
+      width: 100%;
     }
-    .cta:hover { transform: scale(1.04); }
-
-    .cta-orange { background: var(--p-orange); color: #fff; }
-    .cta-white  { background: #fff; color: var(--p-dark); }
-
-    /* ---- Pregunta grande ---- */
-    .big-q {
+    .timetable .part-header {
+      font-weight: 800;
+      font-size: 1.3vw;
+      letter-spacing: 0.05em;
+      padding: 0.6em 0 0.15em;
+      opacity: 0.5;
+    }
+    .timetable .row-tt {
+      display: flex;
+      align-items: baseline;
+      padding: 0.15em 0;
+    }
+    .timetable .time {
+      width: 4.5em;
       font-weight: 700;
-      font-size: 3.5vw;
-      line-height: 1.15;
-      margin: 0 0 0.5em;
+      flex-shrink: 0;
+    }
+    .timetable .desc {
+      flex: 1;
+      font-weight: 400;
+    }
+    .timetable .mins {
+      width: 3em;
+      text-align: right;
+      opacity: 0.4;
+      font-weight: 300;
+    }
+    .timetable .total {
+      font-weight: 800;
+      border-top: 2px solid currentColor;
+      margin-top: 0.3em;
+      padding-top: 0.3em;
     }
 
-    /* ---- Divider (ocultas) ---- */
-    .bar { display: none; }
+    /* --- Esquema de puntos de control (SVG) --- */
+    .scheme {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: 'Lexend', system-ui, sans-serif;
+    }
+    .scheme .k  { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; }
+    .scheme .kn { font-size: 16px; font-weight: 400; fill: #1a1033; opacity: 0.6; }
+    .scheme .t  { font-size: 27px; font-weight: 700; fill: #fff; }
+    .scheme .d  { font-size: 16.5px; font-weight: 400; fill: #fff; opacity: 0.92; }
+    .scheme .n  { font-size: 25px; font-weight: 800; text-anchor: middle; }
+    .scheme .io { font-size: 17px; font-weight: 600; fill: #1a1033; text-anchor: middle; }
 
-    /* ---- Reveal UI ---- */
+    /* --- Número de punto de control --- */
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.7em;
+      height: 1.7em;
+      border-radius: 50%;
+      margin-right: 0.5em;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    /* --- Láminas con pantallazo --- */
+    .shot-row {
+      display: flex;
+      align-items: center;
+      gap: 3vw;
+      width: 100%;
+    }
+    .shot-text { flex: 0 0 34%; }
+    .shot-text h3 { font-size: 2.8vw; color: var(--p-dark); }
+    .shot-text p  { font-size: 1.7vw; color: var(--p-dark); opacity: 0.8; }
+    .shot {
+      flex: 1;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+      box-sizing: border-box;
+      border: 3px dashed rgba(64, 6, 158, 0.35);
+      border-radius: 12px;
+      background: var(--p-white);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2vw;
+    }
+    .shot figcaption { color: var(--p-dark); font-size: 1.35vw; line-height: 1.4; }
+    .shot figcaption strong {
+      display: block;
+      font-size: 1.2vw;
+      letter-spacing: 0.08em;
+      color: var(--p-purple);
+    }
+    .shot figcaption code {
+      display: block;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 1.5vw;
+      margin: 0.3em 0 0.8em;
+    }
+    /* El pantallazo, cuando existe, tapa la nota de pendiente. */
+    .reveal .shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      object-fit: contain;
+    }
+    /* Con pantallazo no hay marco de pendiente ni nota. */
+    .shot:has(img) { border-color: transparent; background: none; }
+    .shot:has(img) figcaption { visibility: hidden; }
+
+    /* --- Una frase en varios estilos: r-stack + fragmentos de reveal --- */
+    .styles { flex: 1; }
+    .styles figure {
+      width: 38vw;
+      background: var(--p-white);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .reveal .styles img {
+      display: block;
+      width: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+    }
+    .styles figcaption {
+      padding: 0.5em 1em 0.7em;
+      font-size: 1.5vw;
+      font-weight: 600;
+      color: var(--p-purple);
+      text-align: center;
+    }
+
+    /* --- Brief list --- */
+    .brief-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5em 0 0;
+    }
+    .brief-list li {
+      font-size: 1.9vw;
+      line-height: 1.4;
+      padding: 0.4em 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .brief-list li strong {
+      color: var(--p-purple);
+    }
+
+    /* --- Big question --- */
+    .big-q {
+      font-weight: 600;
+      font-size: 3vw;
+      line-height: 1.2;
+      margin: 0.3em 0;
+    }
+
+    .guiding-q {
+      font-weight: 600;
+      font-size: 2.8vw;
+      line-height: 1.25;
+      padding: 0.4em 0;
+      border-bottom: 2px solid rgba(0,0,0,0.06);
+    }
+
+    /* --- Question slides (Part 2) --- */
+    .question-text {
+      font-weight: 500;
+      font-size: 2.8vw;
+      line-height: 1.3;
+      max-width: 85%;
+    }
+    .question-followup {
+      font-weight: 700;
+      font-size: 2.4vw;
+      line-height: 1.3;
+      margin-top: 0.6em;
+      opacity: 0.8;
+    }
+
+    /* --- Reveal UI --- */
     .reveal .progress { color: var(--p-orange); height: 4px; }
     .reveal .controls button { color: rgba(255,255,255,0.4); }
     .reveal .slide-number { font-family: 'Lexend'; font-size: 14px; color: inherit; opacity: 0.35; }
 
-    /* ---- Responsive ---- */
     @media (max-width: 768px) {
       .reveal .slides section { padding: 30px 40px; }
       .row { flex-direction: column; }
@@ -215,237 +363,447 @@
 <div class="slides">
 
   <!-- ============================================================
-       SLIDE 1 — PORTADA
+       PARTE 1 · CONOCER LA HERRAMIENTA
        ============================================================ -->
-  <section class="dark" data-transition="zoom" style="text-align:center; justify-content:center; align-items:center;">
-    <img class="pictos-logo-big" src="pictos-logo.svg" alt="Logo PICTOS">
-    <h1 style="margin-top:0.15em;">Talleres PICTOS<span class="orange">.net</span></h1>
-    <p class="lead" style="max-width:100%; text-align:center; opacity:0.7; letter-spacing:0.3ex;">
-      Talleres de co-diseño
-    </p>
-    <p class="small" style="margin-top:1.5em; color:#fff; opacity:1; text-transform:uppercase; letter-spacing:0.3ex;">MAYO–JUNIO 2026 · CHILE</p>
-  </section>
 
-  <!-- ============================================================
-       SLIDE 2 — QUE ES
-       ============================================================ -->
-  <section class="white" data-transition="slide">
-    <p style="font-weight:700; font-size:1.8vw; color:var(--p-blue); margin-bottom:0.2em;">DISEÑO PARTICIPATIVO</p>
-    <h2>Las personas<br>afectadas por la<br>tecnología <span class="blue">deciden</span><br>cómo funciona.</h2>
-    <div class="bar bar-orange"></div>
-    <p style="max-width:65%; opacity:0.6;">No solo validan al final. Participan desde el inicio.</p>
-  </section>
-
-  <!-- ============================================================
-       SLIDE 3 — NO ES NUEVO
-       ============================================================ -->
-  <section class="blue" data-transition="slide">
-    <h2>No es consulta.<br>Es <span class="orange">co-creación</span>.</h2>
-    <div class="row">
-      <div>
-        <span class="col-label" style="color:var(--p-orange);">Casos reales</span>
-        <span class="col-text">Se trabaja con problemas concretos, no hipótesis abstractas.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-green);">Prototipado rápido</span>
-        <span class="col-text">Ciclos cortos donde se discuten compromisos de diseño.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-pink);">Voz directa</span>
-        <span class="col-text">Cada participante influye en decisiones clave de la herramienta.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SLIDE 4 — APLICADO A AAC + IA
-       ============================================================ -->
-  <section class="dark" data-transition="slide">
-    <p style="font-weight:700; font-size:1.8vw; color:var(--p-green); margin-bottom:0.2em;">AAC + INTELIGENCIA ARTIFICIAL</p>
-    <h2>Diseñar <span class="green">con</span> y <span class="green">para</span><br>personas<br>neurodivergentes.</h2>
-    <div class="bar bar-green"></div>
-    <p style="opacity:0.6; max-width:60%;">La IA extiende capacidades.<br>No reemplaza a nadie.</p>
-  </section>
-
-  <!-- ============================================================
-       SLIDE 5 — POR QUE TU
-       ============================================================ -->
-  <section class="orange" data-transition="slide" style="text-align:center; align-items:center;">
-    <h2 style="text-align:center;">Tú traduces<br>intenciones en<br>pictogramas.</h2>
-    <div class="bar bar-white" style="margin:0.3em auto 0.6em;"></div>
-    <p style="text-align:center; max-width:70%; margin:0 auto; font-size:2.4vw; font-weight:300;">
-      Sin tu experiencia, la herramienta<br>será sofisticada pero inútil.
-    </p>
-  </section>
-
-  <!-- ============================================================
-       SLIDE 6 — OBJETIVOS
-       ============================================================ -->
-  <section class="purple" data-transition="slide">
-    <!-- Logo PICTOS en esquina -->
-    <svg class="pictos-logo" viewBox="0 0 45.9 45.9" xmlns="http://www.w3.org/2000/svg" style="position:absolute; top:40px; right:60px; width:60px; opacity:0.2;">
-      <path d="m 23.09,5.42 c -9.4,0 -17.1,6.3 -17.1,14.1 0,7.8 0,0 0,0 v 0 17.7 c 0,2.1 1.7,3.9 3.9,3.9 h 1.6 c 2.1,0 3.9,-1.7 3.9,-3.9 v -5.3 c 2.3,1 4.9,1.5 7.7,1.5 9.4,0 17.1,-6.3 17.1,-14.1 0,-7.8 -7.7,-13.9 -17.1,-13.9 z m 0.3,20.5 c -6.4,0 -9.2,-6.4 -9.2,-6.4 0,0 2.8,-6.4 9.2,-6.4 6.4,0 9.2,6.4 9.2,6.4 0,0 -2.8,6.4 -9.2,6.4 z" fill="#fff"/>
-      <circle cx="23.39" cy="19.22" r="3.1" fill="rgba(0,0,0,0.3)"/>
-    </svg>
-    <p style="font-weight:700; font-size:1.6vw; opacity:0.6; letter-spacing:0.1em;">OBJETIVOS</p>
-    <h2 style="font-size:5vw;">Qué queremos<br>lograr juntos</h2>
-    <div class="bar bar-white"></div>
-    <div class="row">
-      <div>
-        <span class="col-label" style="color:var(--p-orange);">Comprender</span>
-        <span class="col-text">Cómo imaginas y estructuras los conceptos antes de dibujarlos.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-green);">Explorar</span>
-        <span class="col-text">Qué esperas de la IA y qué no quieres delegar nunca.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-orange);">Co-diseñar</span>
-        <span class="col-text">Parámetros, vistas y controles para sentirte extendido/a.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-green);">Cartografiar</span>
-        <span class="col-text">Intención → estructura visual → pictograma final.</span>
-      </div>
-    </div>
-  </section>
-
-  <!--
-  <section class="light" data-transition="slide">
-    <div class="phase-num" style="color:var(--p-blue);">01</div>
-    <h2 style="color:var(--p-blue);">Apertura</h2>
-    <p class="lead" style="color:var(--p-dark);">
-      Alineamos expectativas.<br>
-      Construimos confianza.<br>
-      La IA como co-autora, no sustituto.
-    </p>
-  </section>
-
-  <section class="green" data-transition="slide">
-    <div class="phase-num">02</div>
-    <h2>Intento<br>comunicativo</h2>
-    <p class="lead">
-      ¿Qué quieres comunicar?<br>
-      ¿A quién? ¿En qué contexto?<br>
-      Desempaquetamos casos reales.
-    </p>
-  </section>
-
-  <section class="orange" data-transition="slide">
-    <div class="phase-num">03</div>
-    <h2>Estructura<br>visual</h2>
-    <p class="lead">
-      Actores, acciones, objetos, contexto.<br>
-      Tu gramática visual hecha explícita.<br>
-      Definimos controles para la IA.
-    </p>
-  </section>
-
-  <section class="purple" data-transition="slide">
-    <div class="phase-num">04</div>
-    <h2>Producción<br>y cierre</h2>
-    <p class="lead">
-      Prototipamos el diálogo persona–IA.<br>
-      Refinamos. Evaluamos.<br>
-      Cartas al futuro PICTOS.net.
-    </p>
-  </section>
-  -->
-
-  <!-- ============================================================
-       SLIDE 11 — PREGUNTAS
-       ============================================================ -->
-  <section class="dark" data-transition="slide">
-    <p style="font-weight:700; font-size:1.6vw; color:var(--p-pink); letter-spacing:0.1em;">PREGUNTAS CLAVE</p>
-    <h2 style="font-size:4.5vw;">Lo que necesitamos<br>responder <span class="pink">juntos</span></h2>
-    <div class="bar" style="background:var(--p-pink);"></div>
-    <div class="row">
-      <div>
-        <span class="col-label" style="color:var(--p-orange);">¿Cómo piensas un pictograma?</span>
-        <span class="col-text">Antes de cualquier solución visual.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-green);">¿Qué controlas tú?</span>
-        <span class="col-text">Parámetros que quieres manejar explícitamente.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-pink);">¿Dónde está el límite?</span>
-        <span class="col-text">Lo que la herramienta no debería hacer nunca.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SLIDE 12 — MAS PREGUNTAS
-       ============================================================ -->
-  <section class="white" data-transition="slide">
-    <div class="big-q" style="color:var(--p-purple);">
-      ¿Cuándo sientes que la IA<br>
-      <strong>extiende</strong> tu capacidad?
-    </div>
-    <div class="big-q" style="color:var(--p-orange); opacity:0.7;">
-      ¿Cuándo sientes que<br>
-      <strong>decide por ti</strong>?
-    </div>
-    <div class="bar bar-purple"></div>
-    <p style="opacity:0.5; font-size:1em;">Esa frontera es lo que vamos a mapear.</p>
-  </section>
-
-  <!-- ============================================================
-       SLIDE 13 — PREPARACION
-       ============================================================ -->
-  <section class="light" data-transition="slide">
-    <p style="font-weight:700; font-size:1.6vw; color:var(--p-green); letter-spacing:0.1em;">ANTES DEL TALLER</p>
-    <h2 style="font-size:5vw; color:var(--p-dark);">Usa PICTOS.net<br>y trae tus casos.</h2>
-    <div class="bar bar-green"></div>
-    <div class="row">
-      <div>
-        <span class="col-label" style="color:var(--p-orange);">3–5 situaciones</span>
-        <span class="col-text">Donde creaste o adaptaste un pictograma.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-blue);">Contexto</span>
-        <span class="col-text">Quién lo usaba, qué comunicaba, qué sentía.</span>
-      </div>
-      <div>
-        <span class="col-label" style="color:var(--p-purple);">Dificultades</span>
-        <span class="col-text">Qué te costó, qué quedó pendiente.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SLIDE 14 — CTA FINAL
-       ============================================================ -->
+  <!-- PORTADA (1 min) -->
   <section class="dark" data-transition="zoom" style="text-align:center; align-items:center;">
-    <img class="pictos-logo-big" src="pictos-logo.svg" alt="Logo PICTOS" style="margin-bottom:0.2em;">
-
-    <h1 style="text-align:center; font-size:6vw;">
-      Participa.
-    </h1>
-    <p style="font-size:2.5vw; font-weight:300; opacity:0.7; text-align:center; margin-bottom:0.8em;">
-      Tu experiencia construye la herramienta.
+    <img class="pictos-logo-big" src="pictos-logo.svg" alt="Logo PICTOS">
+    <h2 style="margin-top:0.2em; font-size:4.5vw;">Hacer visible cómo se<br>construye un pictograma</h2>
+    <p style="font-size:2vw; font-weight:300; opacity:0.6; margin-top:0.4em;">
+      Sesión de diseño participativo
     </p>
-    <a href="https://forms.gle/nJUGfNAsiHPzbdGq9" target="_blank" class="cta cta-orange">
-      Quiero participar
-    </a>
-    <p class="small" style="margin-top:2em;">
-      Viña del Mar · Santiago · Online<br>
-      Mayo–Junio 2026 · talleres.pictos.net
+    <p style="font-size:1.6vw; font-weight:400; opacity:0.8; margin-top:1em;">
+      Herbert Spencer González
+    </p>
+    <p style="font-size:1.3vw; font-weight:300; opacity:0.5; margin-top:0.2em;">
+      Auckland University of Technology (Nueva Zelanda)<br>
+      Escuela de Arquitectura y Diseño PUCV
+    </p>
+    <p class="small" style="margin-top:1.5em; opacity:0.3; text-transform:uppercase; letter-spacing:0.3ex;">
+      AUTEC 25/44 · Lunes 21 de diciembre de 2026
+    </p>
+  </section>
+
+  <!-- ACUERDOS (4 min) -->
+  <section class="white" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);">ACUERDOS</span>
+    <h2 style="font-size:4vw; color:var(--p-dark);">Antes de empezar</h2>
+    <ul class="agreements">
+      <li>Solo audio. Sin video ni fotos.</li>
+      <li>Lo que se comparte aquí queda aquí.</li>
+      <li>Los casos van sin nombres: el rol y la necesidad, nunca una persona que se pueda identificar.</li>
+      <li>No se escriben nombres ni datos de personas reales en la herramienta.</li>
+      <li>Puedes saltarte una pregunta, hablar solo de la herramienta, o parar cuando quieras.</li>
+    </ul>
+  </section>
+
+  <!-- QUÉ ES ESTA SESIÓN (2 min) -->
+  <section class="purple" data-transition="slide">
+    <h2 style="font-size:5.5vw;">Una herramienta<br>que <span class="orange">corregir</span>,<br>no que aprender.</h2>
+    <p class="lead" style="margin-top:0.6em; opacity:0.8;">
+      Lo que buscamos es la conversación entre ustedes.<br>
+      No se evalúa la práctica de nadie.
+    </p>
+  </section>
+
+  <!-- UN CASO DEL QUE HABLAR (2 min) -->
+  <section class="orange" data-transition="slide">
+    <h2 style="font-size:4.5vw;">Cuando termina<br>el colegio y<br>empieza la vida<br>más independiente.</h2>
+    <p class="lead" style="margin-top:0.5em; max-width:90%;">
+      ¿Quién hace los apoyos visuales cuando el equipo que los hacía ya no está?
+    </p>
+  </section>
+
+  <!-- EL PLAN (1 min) -->
+  <section class="light" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);">EL PLAN</span>
+    <h3 style="color:var(--p-dark); margin-bottom:0.4em;">De 17:00 a 19:30</h3>
+    <div class="timetable" style="color:var(--p-dark);">
+      <div class="part-header" style="color:var(--p-purple);">PARTE 1 · CONOCER LA HERRAMIENTA</div>
+      <div class="row-tt"><span class="time">17:00</span><span class="desc">Bienvenida y acuerdos</span><span class="mins">10</span></div>
+      <div class="row-tt"><span class="time">17:10</span><span class="desc">La librería y los tres pasos</span><span class="mins">12</span></div>
+      <div class="row-tt"><span class="time">17:22</span><span class="desc">Manos a la obra</span><span class="mins">28</span></div>
+      <div class="row-tt"><span class="time">17:50</span><span class="desc">Pausa</span><span class="mins">15</span></div>
+      <div class="part-header" style="color:var(--p-green);">PARTE 2 · CONVERSACIÓN</div>
+      <div class="row-tt"><span class="time">18:05</span><span class="desc">Apertura</span><span class="mins">5</span></div>
+      <div class="row-tt"><span class="time">18:10</span><span class="desc">Relatos</span><span class="mins">25</span></div>
+      <div class="row-tt"><span class="time">18:35</span><span class="desc">Conversación especulativa</span><span class="mins">25</span></div>
+      <div class="row-tt"><span class="time">19:00</span><span class="desc">Revisión de una librería</span><span class="mins">20</span></div>
+      <div class="row-tt"><span class="time">19:20</span><span class="desc">Cierre</span><span class="mins">10</span></div>
+      <div class="row-tt total"><span class="time">19:30</span><span class="desc">Fin</span><span class="mins">150</span></div>
+    </div>
+  </section>
+
+  <!-- ESQUEMA: CINCO PUNTOS DE CONTROL (1 min) -->
+  <section class="light" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);">CINCO PUNTOS DE CONTROL</span>
+    <svg class="scheme" viewBox="0 0 1180 520" role="img" aria-labelledby="scheme-title scheme-desc">
+      <title id="scheme-title">Los cinco puntos de control de un pictograma</title>
+      <desc id="scheme-desc">La librería se ajusta una vez, con el contexto de uso y el estilo gráfico, y vale para todos sus pictogramas. Cada pictograma se ajusta en tres pasos: comprender, componer y producir.</desc>
+
+      <!-- La librería -->
+      <rect x="1.5" y="1.5" width="1177" height="167" rx="18" fill="#fff" stroke="#40069e" stroke-width="3"/>
+      <text class="k" x="30" y="38" fill="#40069e">LA LIBRERÍA</text>
+      <text class="kn" x="1150" y="38" text-anchor="end">Se ajusta una vez · vale para todos sus pictogramas</text>
+
+      <rect x="30" y="56" width="548" height="90" rx="12" fill="#40069e"/>
+      <circle cx="75" cy="101" r="24" fill="#fff"/>
+      <text class="n" x="75" y="110" fill="#40069e">1</text>
+      <text class="t" x="118" y="95">Contexto de uso</text>
+      <text class="d" x="118" y="123">Para quién son y dónde se van a usar</text>
+
+      <rect x="602" y="56" width="548" height="90" rx="12" fill="#40069e"/>
+      <circle cx="647" cy="101" r="24" fill="#fff"/>
+      <text class="n" x="647" y="110" fill="#40069e">2</text>
+      <text class="t" x="690" y="95">Estilo gráfico</text>
+      <text class="d" x="690" y="123">Cómo se tienen que ver: la sintaxis visual</text>
+
+      <!-- La librería gobierna cada pictograma -->
+      <path d="M590 169V198" stroke="#40069e" stroke-width="3"/>
+      <path d="M590 213l-9-15h18z" fill="#40069e"/>
+
+      <!-- Cada pictograma -->
+      <rect x="1.5" y="214.5" width="1177" height="304" rx="18" fill="#fff" stroke="#1a1033" stroke-width="3"/>
+      <text class="k" x="30" y="252" fill="#1a1033">CADA PICTOGRAMA</text>
+      <text class="kn" x="1150" y="252" text-anchor="end">Se ajusta uno por uno · cada paso se abre y se corrige</text>
+
+      <rect x="30" y="328" width="112" height="56" rx="28" fill="#f4f0fb" stroke="#1a1033" stroke-width="1.5"/>
+      <text class="io" x="86" y="362">La frase</text>
+
+      <g stroke="#1a1033" stroke-width="2.5" fill="#1a1033">
+        <path d="M148 356H164"/><path d="M174 356l-11-6v12z" stroke="none"/>
+        <path d="M420 356H436"/><path d="M446 356l-11-6v12z" stroke="none"/>
+        <path d="M692 356H708"/><path d="M718 356l-11-6v12z" stroke="none"/>
+        <path d="M964 356H980"/><path d="M990 356l-11-6v12z" stroke="none"/>
+      </g>
+
+      <rect x="178" y="272" width="236" height="168" rx="12" fill="#10b981"/>
+      <circle cx="220" cy="314" r="22" fill="#fff"/>
+      <text class="n" x="220" y="323" fill="#10b981">3</text>
+      <text class="t" x="198" y="372">Comprender</text>
+      <text class="d" x="198" y="399">Lo que la herramienta</text>
+      <text class="d" x="198" y="421">entendió de la frase</text>
+
+      <rect x="450" y="272" width="236" height="168" rx="12" fill="#f97316"/>
+      <circle cx="492" cy="314" r="22" fill="#fff"/>
+      <text class="n" x="492" y="323" fill="#f97316">4</text>
+      <text class="t" x="470" y="372">Componer</text>
+      <text class="d" x="470" y="399">Qué elementos van</text>
+      <text class="d" x="470" y="421">y cómo se ordenan</text>
+
+      <rect x="722" y="272" width="236" height="168" rx="12" fill="#3b82f6"/>
+      <circle cx="764" cy="314" r="22" fill="#fff"/>
+      <text class="n" x="764" y="323" fill="#3b82f6">5</text>
+      <text class="t" x="742" y="372">Producir</text>
+      <text class="d" x="742" y="399">El dibujo final, que</text>
+      <text class="d" x="742" y="421">se retoca a mano</text>
+
+      <rect x="994" y="328" width="156" height="56" rx="28" fill="#f4f0fb" stroke="#1a1033" stroke-width="1.5"/>
+      <text class="io" x="1072" y="362">El pictograma</text>
+
+      <text x="590" y="488" text-anchor="middle" font-size="24" font-weight="800" fill="#40069e">En cada punto, tú decides.</text>
+    </svg>
+  </section>
+
+  <!-- ============================================================
+       RECORRIDO CON PANTALLAZOS · un punto de control por lámina.
+       Cada pantallazo va en la carpeta img/ con el nombre indicado;
+       apenas existe el archivo, reemplaza la nota de "pendiente".
+       ============================================================ -->
+
+  <!-- PUNTOS 1 Y 2: LA LIBRERÍA (contexto de uso y estilo gráfico) -->
+  <section class="light" data-transition="slide">
+    <div class="shot-row">
+      <div class="shot-text">
+        <span class="label" style="color:var(--p-purple);">LA LIBRERÍA</span>
+        <h3>Se ajusta una vez</h3>
+        <p><span class="num" style="background:var(--p-purple); color:#fff;">1</span><strong>Contexto de uso.</strong> Para quién son los pictogramas y dónde se van a usar.</p>
+        <p><span class="num" style="background:var(--p-purple); color:#fff;">2</span><strong>Estilo gráfico.</strong> Cómo se tienen que ver: formas, colores, nivel de detalle.</p>
+        <p>Lo que escribes aquí vale para todos los pictogramas de la librería.</p>
+      </div>
+      <figure class="shot">
+        <img src="img/01-contexto-de-uso.webp" alt="Pantallazo de la configuración de una librería de cuentos: al centro, el campo Contexto de uso y debajo el campo Estilo visual, ambos escritos como texto libre">
+      </figure>
+    </div>
+  </section>
+
+  <!-- PUNTO 2: UNA FRASE, CUATRO ESTILOS (cada avance cambia el estilo) -->
+  <section class="light" data-transition="slide">
+    <div class="shot-row">
+      <div class="shot-text">
+        <span class="label" style="color:var(--p-purple);"><span class="num" style="background:var(--p-purple); color:#fff;">2</span>ESTILO GRÁFICO</span>
+        <h3>Una frase, cuatro estilos</h3>
+        <p>«Antes de cruzar la calle mira para ambos lados para asegurarte que no vengan vehículos».</p>
+        <p>La frase es la misma. Lo único que cambió fue el estilo de la librería.</p>
+      </div>
+      <div class="r-stack styles">
+        <figure>
+          <img src="img/estilo-1-color-plano.jpg" alt="La frase dibujada con colores planos y contorno grueso: un niño de espaldas frente a un paso de cebra, ojos con flechas hacia ambos lados y un auto a cada lado">
+          <figcaption>1 de 4 · Color plano</figcaption>
+        </figure>
+        <figure class="fragment">
+          <img src="img/estilo-2-senaletica.webp" alt="La misma frase como señal en blanco y negro: una figura junto al paso de cebra, ojos azules con flechas hacia ambos lados y dos autos">
+          <figcaption>2 de 4 · Señalética</figcaption>
+        </figure>
+        <figure class="fragment">
+          <img src="img/estilo-3-acuarela.webp" alt="La misma frase como dibujo a mano con acuarela: un joven mira hacia un lado, flechas azules a ambos lados y dos autos tachados">
+          <figcaption>3 de 4 · Dibujo a mano</figcaption>
+        </figure>
+        <figure class="fragment">
+          <img src="img/estilo-4-fotografico.webp" alt="La misma frase con apariencia de fotografía: una niña de espaldas frente al paso de cebra, dos recuadros la muestran mirando a cada lado y un auto a cada lado">
+          <figcaption>4 de 4 · Fotográfico</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUNTO 3: COMPRENDER -->
+  <section class="light" data-transition="slide">
+    <div class="shot-row">
+      <div class="shot-text">
+        <span class="label" style="color:var(--p-green);"><span class="num" style="background:var(--p-green); color:#fff;">3</span>CADA PICTOGRAMA</span>
+        <h3>Comprender</h3>
+        <p>La herramienta te muestra lo que entendió de la frase: quién hace qué, dónde, y qué respuesta se espera.</p>
+        <p>Si entendió mal, se corrige aquí, antes de que dibuje nada.</p>
+      </div>
+      <figure class="shot">
+        <img src="img/03-comprender.png" alt="Pantallazo del paso Comprender para la frase «Caperucita conversa con el lobo en el camino»: quién habla, con quién, dónde, y qué respuesta se espera, todo en campos editables">
+      </figure>
+    </div>
+  </section>
+
+  <!-- PUNTO 4: COMPONER -->
+  <section class="light" data-transition="slide">
+    <div class="shot-row">
+      <div class="shot-text">
+        <span class="label" style="color:var(--p-orange);"><span class="num" style="background:var(--p-orange); color:#fff;">4</span>CADA PICTOGRAMA</span>
+        <h3>Componer</h3>
+        <p>Antes de dibujar, la herramienta propone qué va en la imagen y cómo se ordena.</p>
+        <p>Puedes agregar, sacar o cambiar cualquier elemento.</p>
+      </div>
+      <figure class="shot">
+        <img src="img/04-componer.png" alt="Pantallazo del paso Componer para la misma frase: a la izquierda la lista de elementos (caperucita, lobo, conversación, camino) y a la derecha el texto que dice cómo se ubican">
+      </figure>
+    </div>
+  </section>
+
+  <!-- PUNTO 5: PRODUCIR -->
+  <section class="light" data-transition="slide">
+    <div class="shot-row">
+      <div class="shot-text">
+        <span class="label" style="color:var(--p-blue);"><span class="num" style="background:var(--p-blue); color:#fff;">5</span>CADA PICTOGRAMA</span>
+        <h3>Producir</h3>
+        <p>El dibujo. Si no convence, se vuelve a hacer.</p>
+        <p>Y una vez convertido en dibujo editable, se retoca a mano: mover, borrar o cambiar el color de cada parte.</p>
+      </div>
+      <figure class="shot">
+        <img src="img/05-producir.png" alt="Pantallazo: el pictograma dibujado, abierto en el editor con una parte seleccionada" onerror="this.remove()">
+        <figcaption>
+          <strong>PANTALLAZO PENDIENTE</strong>
+          <code>img/05-producir.png</code>
+          Qué debe mostrar: el pictograma de la misma frase ya convertido a vectores y abierto en el editor, con una parte seleccionada (por ejemplo, una flecha) para que se vea que cada pieza se puede tocar. Que se vean también los botones de volver a generar y de vectorizar.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- DEMOSTRACIÓN EN VIVO (queda en pantalla al volver de la herramienta) -->
+  <section class="dark" data-transition="slide">
+    <span class="label" style="color:var(--p-orange);">AHORA EN VIVO</span>
+    <p class="big-q" style="max-width:88%;">«Antes de cruzar la calle mira para ambos lados para asegurarte que no vengan vehículos».</p>
+    <p style="font-size:2vw; margin-top:0.8em;">
+      <span class="green" style="font-weight:700;">Comprender</span> →
+      <span class="orange" style="font-weight:700;">Componer</span> →
+      <span class="blue" style="font-weight:700;">Producir</span>
+    </p>
+    <p style="font-size:1.7vw; opacity:0.6;">Y después, la misma frase con otro contexto de uso.</p>
+  </section>
+
+  <!-- UNA PERSONA INVENTADA (3 min) -->
+  <section class="green" data-transition="slide">
+    <span class="label" style="opacity:0.7;">EL CASO</span>
+    <h2 style="font-size:4.5vw;">Una persona<br>inventada</h2>
+    <p class="lead" style="margin-top:0.4em; max-width:90%;">
+      Alguien que podría existir, hecho de pedazos de personas que han conocido, y de nadie en particular.
+    </p>
+    <p style="font-size:1.8vw; opacity:0.8; margin-top:0.8em; max-width:85%;">
+      Idealmente: una persona joven con dificultades de comunicación que sale del colegio y empieza a moverse sola por la ciudad, a hacer trámites, a trabajar.
+    </p>
+    <p style="font-size:1.5vw; opacity:0.6; margin-top:0.4em;">
+      Si eso queda lejos de tu práctica, elige a alguien más cercano.
+    </p>
+  </section>
+
+  <!-- EL ENCARGO (10 min, stays on screen) -->
+  <section class="light" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);">ESCRIBE EN TU LIBRERÍA</span>
+    <h3 style="color:var(--p-dark); font-size:2.8vw;">El encargo</h3>
+    <ul class="brief-list">
+      <li><strong>Quién.</strong> Un nombre inventado y una edad. Qué apoyo necesita para comunicarse.</li>
+      <li><strong>Dónde y cuándo.</strong> Un lugar y un momento de su vida fuera del aula: la micro, una oficina, el trabajo, el consultorio, la casa.</li>
+      <li><strong>Qué pasa.</strong> Qué quiere comunicar, a quién, qué ayuda y qué se interpone.</li>
+      <li><strong>Las frases.</strong> Entre cinco y diez que esa persona necesita ahí. Una que siempre te haya costado representar.</li>
+    </ul>
+    <p class="small" style="margin-top:1.2em; opacity:0.4; color:var(--p-dark);">Sin nombres ni datos de personas reales.</p>
+  </section>
+
+  <!-- TRES PREGUNTAS GUÍA (15 min, stays on screen) -->
+  <section class="white" data-transition="slide">
+    <span class="label" style="color:var(--p-green);">MIENTRAS CONSTRUYES</span>
+    <div class="guiding-q" style="color:var(--p-purple);">
+      ¿La herramienta lee la frase<br>como tú la pensaste?
+    </div>
+    <div class="guiding-q" style="color:var(--p-orange);">
+      ¿El resultado le queda<br>a la situación que tienes en mente?
+    </div>
+    <div class="guiding-q" style="color:var(--p-green); border-bottom:none;">
+      ¿Esperarías que provoque<br>la respuesta que buscas?
+    </div>
+    <p class="small" style="margin-top:1em; color:var(--p-dark); opacity:0.4;">Sin nombres ni datos de personas reales.</p>
+  </section>
+
+  <!-- ============================================================
+       PAUSA · 17:50 – 18:05
+       ============================================================ -->
+
+  <section class="dark" data-transition="fade" style="text-align:center; align-items:center;">
+    <h2 style="font-size:6vw; opacity:0.3;">Pausa</h2>
+    <p style="font-size:2vw; opacity:0.3;">Volvemos a las 18:05</p>
+  </section>
+
+  <!-- ============================================================
+       PARTE 2 · CONVERSACIÓN
+       ============================================================ -->
+
+  <!-- APERTURA PARTE 2 (5 min) -->
+  <section class="dark" data-transition="slide">
+    <span class="label" style="color:var(--p-green);">PARTE 2</span>
+    <h2 style="font-size:5vw;">Conversación<br>entre colegas</h2>
+    <p class="lead" style="opacity:0.7; margin-top:0.4em;">
+      Sobre cómo debería funcionar PICTOS.net,<br>
+      basada en lo que saben y en lo que acaban de encontrar.
+    </p>
+  </section>
+
+  <!-- RELATOS (25 min) -->
+  <section class="blue" data-transition="slide">
+    <span class="label" style="opacity:0.7;">RELATOS</span>
+    <h2 style="font-size:4vw;">Una situación que<br>recuerden de su<br>trabajo con pictogramas.</h2>
+    <p class="lead" style="margin-top:0.5em; opacity:0.85; max-width:90%;">
+      Donde un pictograma — hecho con cualquier herramienta — les dio un resultado que no esperaban. Lo bueno, lo malo y lo instructivo.
+    </p>
+  </section>
+
+  <!-- ============================================================
+       ESPECULATIVA · 18:35 – 19:00
+       Una pregunta por punto de control
+       ============================================================ -->
+
+  <!-- LIBRERÍA: CONTEXTO DE USO -->
+  <section class="purple" data-transition="slide">
+    <span class="label" style="color:var(--p-orange);"><span class="num" style="background:#fff; color:var(--p-purple);">1</span>LA LIBRERÍA · CONTEXTO DE USO</span>
+    <p class="question-text" style="margin-top:0.3em;">
+      Para que la herramienta sepa de verdad para quién son estos pictogramas y dónde se van a usar, ¿qué le falta saber?
+    </p>
+    <p class="question-followup" style="color:var(--p-orange);">
+      ¿Y cómo les gustaría hacérselo saber?
+    </p>
+  </section>
+
+  <!-- LIBRERÍA: ESTILO GRÁFICO -->
+  <section class="purple" data-transition="slide">
+    <span class="label" style="color:var(--p-orange);"><span class="num" style="background:#fff; color:var(--p-purple);">2</span>LA LIBRERÍA · ESTILO GRÁFICO</span>
+    <p class="question-text" style="margin-top:0.3em;">
+      Piensen en cómo se tienen que ver los pictogramas para esta persona. ¿Qué de eso no lograron transmitirle a la herramienta?
+    </p>
+    <p class="question-followup" style="color:var(--p-orange);">
+      ¿Cómo les gustaría definirlo?
+    </p>
+  </section>
+
+  <!-- COMPRENDER -->
+  <section class="green" data-transition="slide">
+    <span class="label"><span class="num" style="background:#fff; color:var(--p-green);">3</span>COMPRENDER</span>
+    <p class="question-text" style="margin-top:0.3em;">
+      Cuando la herramienta les muestra lo que entendió de la frase, ¿qué le falta a esa lectura que ustedes, por oficio, sí saben?
+    </p>
+    <p class="question-followup">
+      ¿Cómo les gustaría decírselo, o corregirla?
+    </p>
+  </section>
+
+  <!-- COMPONER -->
+  <section class="orange" data-transition="slide">
+    <span class="label"><span class="num" style="background:#fff; color:var(--p-orange);">4</span>COMPONER</span>
+    <p class="question-text" style="margin-top:0.3em;">
+      Antes de dibujar, la herramienta propone qué va en la imagen y cómo se ordena. ¿Qué falta ahí para que esa decisión sea de ustedes?
+    </p>
+    <p class="question-followup">
+      ¿Cómo les gustaría tomarla?
+    </p>
+  </section>
+
+  <!-- PRODUCIR -->
+  <section class="blue" data-transition="slide">
+    <span class="label"><span class="num" style="background:#fff; color:var(--p-blue);">5</span>PRODUCIR</span>
+    <p class="question-text" style="margin-top:0.3em;">
+      Con el dibujo ya hecho, ¿qué le falta para ser el pictograma que ustedes entregarían?
+    </p>
+    <p class="question-followup">
+      ¿Cómo les gustaría meterle mano?
+    </p>
+  </section>
+
+  <!-- PREGUNTA DE CIERRE ESPECULATIVA -->
+  <section class="dark" data-transition="slide" style="align-items:center; text-align:center;">
+    <p class="big-q" style="color:var(--p-pink); max-width:80%; margin:0 auto; font-size:3.5vw;">
+      ¿Qué se podría perder si una herramienta así pasara a ser la manera habitual de hacer pictogramas?
+    </p>
+  </section>
+
+  <!-- ============================================================
+       REVISIÓN · 19:00 – 19:20
+       ============================================================ -->
+
+  <!-- REVISIÓN DE LIBRERÍA -->
+  <section class="light" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);">REVISIÓN</span>
+    <h2 style="font-size:4.5vw; color:var(--p-dark);">Una librería<br>completa</h2>
+    <p style="font-size:2vw; color:var(--p-dark); opacity:0.7; max-width:80%; margin-top:0.4em;">
+      Miremos una librería entera, no pictogramas sueltos. ¿Qué se nota viéndola así? ¿Qué le falta, qué le sobra, qué tendría que cambiar?
+    </p>
+  </section>
+
+  <!-- ACTIVACIÓN -->
+  <section class="orange" data-transition="slide">
+    <span class="label" style="opacity:0.7;">ACTIVACIÓN</span>
+    <p class="question-text" style="margin-top:0.3em; font-size:3vw;">
+      Ya tenemos los pictogramas hechos. ¿Qué falta para que le sirvan de verdad a esta persona, en ese lugar y en ese momento?
+    </p>
+    <p class="question-followup" style="font-size:2.6vw;">
+      ¿En qué se tendrían que convertir?
+    </p>
+  </section>
+
+  <!-- ============================================================
+       CIERRE · 19:20 – 19:30
+       ============================================================ -->
+
+  <!-- CIERRE -->
+  <section class="dark" data-transition="zoom" style="text-align:center; align-items:center;">
+    <img class="pictos-logo-big" src="pictos-logo.svg" alt="Logo PICTOS" style="margin-bottom:0.3em;">
+    <h2 style="text-align:center; font-size:5vw;">Gracias.</h2>
+    <p style="font-size:2vw; font-weight:300; opacity:0.5; text-align:center; margin-top:0.5em;">
+      pictos.net
     </p>
   </section>
 
 </div><!-- /.slides -->
 </div><!-- /.reveal -->
 
-<!-- Reveal.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
 <script>
-  /*
-   * Inicializacion de Reveal.js para talleres PICTOS.net.
-   * hash: true permite navegar por URL a cada slide.
-   * center: false para que el flexbox de cada section controle la alineacion.
-   */
   Reveal.initialize({
     hash: true,
     slideNumber: 'c/t',
@@ -456,6 +814,7 @@
     transitionSpeed: 'default',
     backgroundTransition: 'fade',
     center: false,
+    display: 'flex',
     controls: true,
     progress: true,
     history: true
