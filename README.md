@@ -34,14 +34,12 @@ Los cinco puntos de control llevan el mismo número y color en el esquema, en el
 
 ## Pantallazos
 
-| Archivo | Lámina | Estado |
-|---|---|---|
-| `img/01-contexto-de-uso.webp` | La librería (puntos 1 y 2): configuración con el contexto de uso y el estilo | listo |
-| `img/03-comprender.png` | Punto 3 · Comprender | listo |
-| `img/04-componer.png` | Punto 4 · Componer | listo |
-| `img/05-producir.png` | Punto 5 · Producir | **pendiente** |
-
-El que falta, `img/05-producir.png`, debe mostrar el pictograma ya vectorizado y abierto en el editor, con una parte seleccionada, y los botones de volver a generar y de vectorizar. Mientras no exista, la lámina muestra una nota de "pantallazo pendiente"; basta guardarlo en `img/` con ese nombre exacto y la nota desaparece sola.
+| Archivo | Lámina |
+|---|---|
+| `img/01-contexto-de-uso.webp` | La librería (puntos 1 y 2): configuración con el contexto de uso y el estilo |
+| `img/03-comprender.png` | Punto 3 · Comprender |
+| `img/04-componer.png` | Punto 4 · Componer |
+| `img/05-producir.webp` | Punto 5 · Producir: el vectorizador |
 
 El marco del pantallazo es de proporción 4:3 y la imagen se ajusta completa adentro. Para reemplazar uno, se guarda el archivo nuevo con el mismo nombre.
 

@@ -240,29 +240,12 @@
       aspect-ratio: 4 / 3;
       margin: 0;
       box-sizing: border-box;
-      border: 3px dashed rgba(64, 6, 158, 0.35);
-      border-radius: 12px;
-      background: var(--p-white);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 2vw;
     }
-    .shot figcaption { color: var(--p-dark); font-size: 1.35vw; line-height: 1.4; }
-    .shot figcaption strong {
-      display: block;
-      font-size: 1.2vw;
-      letter-spacing: 0.08em;
-      color: var(--p-purple);
-    }
-    .shot figcaption code {
-      display: block;
-      font-family: ui-monospace, Menlo, monospace;
-      font-size: 1.5vw;
-      margin: 0.3em 0 0.8em;
-    }
-    /* El pantallazo, cuando existe, tapa la nota de pendiente. */
     .reveal .shot img {
       position: absolute;
       inset: 0;
@@ -273,9 +256,6 @@
       margin: 0;
       object-fit: contain;
     }
-    /* Con pantallazo no hay marco de pendiente ni nota. */
-    .shot:has(img) { border-color: transparent; background: none; }
-    .shot:has(img) figcaption { visibility: hidden; }
 
     /* --- Una frase en varios estilos: r-stack + fragmentos de reveal --- */
     .styles { flex: 1; }
@@ -507,9 +487,8 @@
   </section>
 
   <!-- ============================================================
-       RECORRIDO CON PANTALLAZOS · un punto de control por lámina.
-       Cada pantallazo va en la carpeta img/ con el nombre indicado;
-       apenas existe el archivo, reemplaza la nota de "pendiente".
+       RECORRIDO CON PANTALLAZOS · los pantallazos están en img/.
+       Para cambiar uno, se reemplaza el archivo con el mismo nombre.
        ============================================================ -->
 
   <!-- PUNTOS 1 Y 2: LA LIBRERÍA (contexto de uso y estilo gráfico) -->
@@ -598,12 +577,7 @@
         <p>Y una vez convertido en dibujo editable, se retoca a mano: mover, borrar o cambiar el color de cada parte.</p>
       </div>
       <figure class="shot">
-        <img src="img/05-producir.png" alt="Pantallazo: el pictograma dibujado, abierto en el editor con una parte seleccionada" onerror="this.remove()">
-        <figcaption>
-          <strong>PANTALLAZO PENDIENTE</strong>
-          <code>img/05-producir.png</code>
-          Qué debe mostrar: el pictograma de la misma frase ya convertido a vectores y abierto en el editor, con una parte seleccionada (por ejemplo, una flecha) para que se vea que cada pieza se puede tocar. Que se vean también los botones de volver a generar y de vectorizar.
-        </figcaption>
+        <img src="img/05-producir.webp" alt="Pantallazo del vectorizador: a la izquierda el pictograma original y a la derecha el mismo dibujo convertido en trazos, con los puntos de cada contorno a la vista">
       </figure>
     </div>
   </section>
