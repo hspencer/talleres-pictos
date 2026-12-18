@@ -28,8 +28,10 @@
       font-family: 'Lexend', system-ui, sans-serif;
       text-transform: none;
       text-shadow: none;
-      letter-spacing: -0.02em;
     }
+
+    /* En cada elemento, no heredado: heredar em fija el valor en px del padre */
+    .reveal, .reveal * { letter-spacing: -0.02em; }
 
     .reveal { color: var(--p-dark); background: var(--p-dark); }
 
@@ -167,7 +169,7 @@
     .timetable .part-header {
       font-weight: 800;
       font-size: 16.64px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       padding: 0.6em 0 0.15em;
       opacity: 0.5;
     }
@@ -205,7 +207,7 @@
       height: auto;
       font-family: 'Lexend', system-ui, sans-serif;
     }
-    .scheme .k  { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; }
+    .scheme .k  { font-size: 15px; font-weight: 800; letter-spacing: 0.08em; }
     .scheme .kn { font-size: 16px; font-weight: 400; fill: #1a1033; opacity: 0.6; }
     .scheme .t  { font-size: 27px; font-weight: 700; fill: #fff; }
     .scheme .d  { font-size: 16.5px; font-weight: 400; fill: #fff; opacity: 0.92; }
@@ -391,7 +393,7 @@
       Auckland University of Technology (Nueva Zelanda)<br>
       Escuela de Arquitectura y Diseño PUCV
     </p>
-    <p class="small" style="margin-top:1.5em; opacity:0.3; text-transform:uppercase; letter-spacing:0.3ex;">
+    <p class="small" style="margin-top:1.5em; opacity:0.3; text-transform:uppercase; letter-spacing:0.08em;">
       AUTEC 25/44 · Lunes 21 de diciembre de 2026
     </p>
   </section>
