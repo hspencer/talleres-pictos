@@ -31,7 +31,8 @@
     }
 
     /* En cada elemento, no heredado: heredar em fija el valor en px del padre */
-    .reveal, .reveal * { letter-spacing: 0.02em; }
+    .reveal, .reveal * { letter-spacing: 0.04em; }
+    .reveal :is(h1, h2, h3), .reveal :is(h1, h2, h3) *, .scheme .t { letter-spacing: -0.02em; }
 
     .reveal { color: var(--p-dark); background: var(--p-dark); }
 
