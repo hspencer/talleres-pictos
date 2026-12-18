@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sesión PICTOS.net · Diseño Participativo</title>
+  <title>Taller de Diseño Participativo · PICTOS.net</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
     .reveal .slides { text-align: left; }
 
     .reveal .slides section {
-      padding: 5vh 5vw;
+      padding: 36px 64px;
       box-sizing: border-box;
       width: 100% !important;
       height: 100% !important;
@@ -53,48 +53,48 @@
     /* --- Typography --- */
     .reveal h1 {
       font-weight: 900;
-      font-size: 7vw;
+      font-size: 89.6px;
       line-height: 0.95;
       margin: 0 0 0.15em;
     }
 
     .reveal h2 {
       font-weight: 900;
-      font-size: 5vw;
+      font-size: 64px;
       line-height: 0.95;
       margin: 0 0 0.25em;
     }
 
     .reveal h3 {
       font-weight: 800;
-      font-size: 3vw;
+      font-size: 38.4px;
       line-height: 1.1;
       margin: 0 0 0.15em;
     }
 
     .reveal p {
       font-weight: 400;
-      font-size: 2.2vw;
+      font-size: 28.16px;
       line-height: 1.35;
       margin: 0 0 0.4em;
     }
 
     .reveal .lead {
       font-weight: 300;
-      font-size: 2.8vw;
+      font-size: 35.84px;
       line-height: 1.25;
       max-width: 80%;
     }
 
     .reveal .small {
-      font-size: 1.4vw;
+      font-size: 17.92px;
       opacity: 0.5;
       font-weight: 300;
     }
 
     .reveal .label {
       font-weight: 700;
-      font-size: 1.6vw;
+      font-size: 20.48px;
       letter-spacing: 0.08em;
       margin-bottom: 0.3em;
       display: block;
@@ -125,7 +125,7 @@
     /* --- Grid --- */
     .row {
       display: flex;
-      gap: 3vw;
+      gap: 38.4px;
       align-items: start;
     }
     .row > * { flex: 1; }
@@ -137,7 +137,7 @@
       margin: 0.8em 0 0;
     }
     .agreements li {
-      font-size: 2vw;
+      font-size: 25.6px;
       font-weight: 400;
       line-height: 1.4;
       padding: 0.45em 0;
@@ -158,14 +158,14 @@
 
     /* --- Timetable --- */
     .timetable {
-      font-size: 1.45vw;
+      font-size: 18.56px;
       line-height: 1.6;
       margin-top: 0.6em;
       width: 100%;
     }
     .timetable .part-header {
       font-weight: 800;
-      font-size: 1.3vw;
+      font-size: 16.64px;
       letter-spacing: 0.05em;
       padding: 0.6em 0 0.15em;
       opacity: 0.5;
@@ -228,12 +228,12 @@
     .shot-row {
       display: flex;
       align-items: center;
-      gap: 3vw;
+      gap: 38.4px;
       width: 100%;
     }
     .shot-text { flex: 0 0 34%; }
-    .shot-text h3 { font-size: 2.8vw; color: var(--p-dark); }
-    .shot-text p  { font-size: 1.7vw; color: var(--p-dark); opacity: 0.8; }
+    .shot-text h3 { font-size: 35.84px; color: var(--p-dark); }
+    .shot-text p  { font-size: 21.76px; color: var(--p-dark); opacity: 0.8; }
     .shot {
       flex: 1;
       position: relative;
@@ -244,7 +244,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 2vw;
+      padding: 25.6px;
     }
     .reveal .shot img {
       position: absolute;
@@ -260,7 +260,7 @@
     /* --- Una frase en varios estilos: r-stack + fragmentos de reveal --- */
     .styles { flex: 1; }
     .styles figure {
-      width: 38vw;
+      width: 486.4px;
       background: var(--p-white);
       border-radius: 12px;
       overflow: hidden;
@@ -274,7 +274,7 @@
     }
     .styles figcaption {
       padding: 0.5em 1em 0.7em;
-      font-size: 1.5vw;
+      font-size: 19.2px;
       font-weight: 600;
       color: var(--p-purple);
       text-align: center;
@@ -287,7 +287,7 @@
       margin: 0.5em 0 0;
     }
     .brief-list li {
-      font-size: 1.9vw;
+      font-size: 24.32px;
       line-height: 1.4;
       padding: 0.4em 0;
       border-bottom: 1px solid rgba(0,0,0,0.06);
@@ -296,17 +296,47 @@
       color: var(--p-purple);
     }
 
+    /* --- Ingredientes de contexto de uso y estilo visual --- */
+    .ingr {
+      list-style: none;
+      padding: 0;
+      margin: 0.6em 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 40px;
+    }
+    .ingr li {
+      font-size: 21px;
+      line-height: 1.35;
+      padding-left: 0.9em;
+      border-left: 4px solid var(--p-purple);
+    }
+    .ingr li strong { display: block; font-size: 24px; color: var(--p-purple); }
+    .ingr li.no { border-color: var(--p-orange); }
+    .ingr li.no strong { color: var(--p-orange); }
+
+    /* --- Texto de ejemplo, tal como se escribe en la herramienta --- */
+    .sample {
+      background: var(--p-white);
+      border-radius: 12px;
+      padding: 22px 28px;
+      font-size: 20px;
+      line-height: 1.45;
+      margin: 0.5em 0 0;
+    }
+    .sample .add { background: #fde7d4; border-radius: 4px; padding: 0 3px; }
+
     /* --- Big question --- */
     .big-q {
       font-weight: 600;
-      font-size: 3vw;
+      font-size: 38.4px;
       line-height: 1.2;
       margin: 0.3em 0;
     }
 
     .guiding-q {
       font-weight: 600;
-      font-size: 2.8vw;
+      font-size: 35.84px;
       line-height: 1.25;
       padding: 0.4em 0;
       border-bottom: 2px solid rgba(0,0,0,0.06);
@@ -315,13 +345,13 @@
     /* --- Question slides (Part 2) --- */
     .question-text {
       font-weight: 500;
-      font-size: 2.8vw;
+      font-size: 35.84px;
       line-height: 1.3;
       max-width: 85%;
     }
     .question-followup {
       font-weight: 700;
-      font-size: 2.4vw;
+      font-size: 30.72px;
       line-height: 1.3;
       margin-top: 0.6em;
       opacity: 0.8;
@@ -349,14 +379,14 @@
   <!-- PORTADA (1 min) -->
   <section class="dark" data-transition="zoom" style="text-align:center; align-items:center;">
     <img class="pictos-logo-big" src="pictos-logo.svg" alt="Logo PICTOS">
-    <h2 style="margin-top:0.2em; font-size:4.5vw;">Hacer visible cómo se<br>construye un pictograma</h2>
-    <p style="font-size:2vw; font-weight:300; opacity:0.6; margin-top:0.4em;">
-      Sesión de diseño participativo
+    <h2 style="margin-top:0.2em; font-size:57.6px;">Hacer visible cómo se<br>construye un pictograma</h2>
+    <p style="font-size:25.6px; font-weight:300; opacity:0.6; margin-top:0.4em;">
+      Taller de diseño participativo
     </p>
-    <p style="font-size:1.6vw; font-weight:400; opacity:0.8; margin-top:1em;">
+    <p style="font-size:20.48px; font-weight:400; opacity:0.8; margin-top:1em;">
       Herbert Spencer González
     </p>
-    <p style="font-size:1.3vw; font-weight:300; opacity:0.5; margin-top:0.2em;">
+    <p style="font-size:16.64px; font-weight:300; opacity:0.5; margin-top:0.2em;">
       Auckland University of Technology (Nueva Zelanda)<br>
       Escuela de Arquitectura y Diseño PUCV
     </p>
@@ -368,7 +398,7 @@
   <!-- ACUERDOS (4 min) -->
   <section class="white" data-transition="slide">
     <span class="label" style="color:var(--p-purple);">ACUERDOS</span>
-    <h2 style="font-size:4vw; color:var(--p-dark);">Antes de empezar</h2>
+    <h2 style="font-size:51.2px; color:var(--p-dark);">Antes de empezar</h2>
     <ul class="agreements">
       <li>Solo audio. Sin video ni fotos.</li>
       <li>Lo que se comparte aquí queda aquí.</li>
@@ -380,7 +410,7 @@
 
   <!-- QUÉ ES ESTA SESIÓN (2 min) -->
   <section class="purple" data-transition="slide">
-    <h2 style="font-size:5.5vw;">Venimos a <span class="orange">corregir</span><br>la herramienta,<br>no a aprenderla.</h2>
+    <h2 style="font-size:70.4px;">Venimos a <span class="orange">corregir</span><br>la herramienta,<br>no a aprenderla.</h2>
     <p class="lead" style="margin-top:0.6em; opacity:0.8;">
       Lo que buscamos es la conversación entre ustedes.<br>
       No se evalúa el trabajo de nadie.
@@ -389,7 +419,7 @@
 
   <!-- UN CASO DEL QUE HABLAR (2 min) -->
   <section class="orange" data-transition="slide">
-    <h2 style="font-size:4.5vw;">Cuando termina<br>el colegio y<br>empieza la vida<br>más independiente.</h2>
+    <h2 style="font-size:57.6px;">Cuando termina<br>el colegio y<br>empieza la vida<br>más independiente.</h2>
     <p class="lead" style="margin-top:0.5em; max-width:90%;">
       ¿Quién hace los apoyos visuales cuando el equipo que los hacía ya no está?
     </p>
@@ -402,8 +432,9 @@
     <div class="timetable" style="color:var(--p-dark);">
       <div class="part-header" style="color:var(--p-purple);">PARTE 1 · CONOCER LA HERRAMIENTA</div>
       <div class="row-tt"><span class="time">17:00</span><span class="desc">Bienvenida y acuerdos</span><span class="mins">10</span></div>
-      <div class="row-tt"><span class="time">17:10</span><span class="desc">La librería y los tres pasos</span><span class="mins">12</span></div>
-      <div class="row-tt"><span class="time">17:22</span><span class="desc">Manos a la obra</span><span class="mins">28</span></div>
+      <div class="row-tt"><span class="time">17:10</span><span class="desc">La librería: contexto de uso y estilo visual</span><span class="mins">10</span></div>
+      <div class="row-tt"><span class="time">17:20</span><span class="desc">Los tres pasos de cada pictograma</span><span class="mins">5</span></div>
+      <div class="row-tt"><span class="time">17:25</span><span class="desc">Manos a la obra</span><span class="mins">25</span></div>
       <div class="row-tt"><span class="time">17:50</span><span class="desc">Pausa</span><span class="mins">15</span></div>
       <div class="part-header" style="color:var(--p-green);">PARTE 2 · CONVERSACIÓN</div>
       <div class="row-tt"><span class="time">18:05</span><span class="desc">Apertura</span><span class="mins">5</span></div>
@@ -505,6 +536,49 @@
         <img src="img/01-contexto-de-uso.webp" alt="Pantallazo de la configuración de una librería de cuentos: al centro, el campo Contexto de uso y debajo el campo Estilo visual, ambos escritos como texto libre">
       </figure>
     </div>
+    <aside class="notes">
+      <p>[1 min] Este es el punto de control cero, y es el que más pesa. Antes de escribir una sola frase, la librería se configura una vez.</p>
+      <p>Se abre en el botón Librería, arriba a la derecha, con la flechita: «Configurar Librería». Hay tres columnas. A la izquierda, los datos de la librería: nombre, créditos, licencia y lugar. A la derecha, opciones de la pantalla misma, que no tocan los dibujos. Lo que importa está al centro: dos recuadros de texto libre.</p>
+      <p>El contexto de uso decide qué se entiende y qué se dibuja. El estilo visual decide cómo se ve. Lo que escriban ahí se manda junto con cada frase, así que la décima frase sale tan coherente como la primera.</p>
+      <p>Ojo: si cambian algo, vale para los pictogramas nuevos. Los que ya existen no cambian hasta que se vuelvan a crear.</p>
+      <p>Pista práctica: los recuadros se agrandan arrastrando la esquina de abajo a la derecha.</p>
+    </aside>
+  </section>
+
+  <!-- PUNTO 1: CÓMO SE ESCRIBE UN BUEN CONTEXTO DE USO -->
+  <section class="light" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);"><span class="num" style="background:var(--p-purple); color:#fff;">1</span>CONTEXTO DE USO</span>
+    <h3>Un buen contexto de uso</h3>
+    <p style="font-size:23px; opacity:0.8;">Sin él, la herramienta imagina una situación cualquiera. «¿Dónde está la caja?» puede terminar en una caja de cartón.</p>
+    <ul class="ingr">
+      <li><strong>El ámbito</strong>Con nombres concretos: «consultorio, urgencia, farmacia» dice más que «salud».</li>
+      <li><strong>Las personas</strong>Quiénes van a mirar, señalar o tocar los pictogramas. No hace falta un diagnóstico.</li>
+      <li><strong>Lo que necesitan comunicar</strong>Pedir ayuda, contar un síntoma, entender una indicación, anticipar un paso.</li>
+      <li><strong>Dónde se van a ver</strong>Tarjeta plastificada, celular, letrero a varios metros.</li>
+      <li><strong>Palabras con un sentido especial</strong>«Tomar» es tomar un remedio. «Caja» es donde se paga.</li>
+      <li class="no"><strong>Lo que no va</strong>Cómo se ve el dibujo, la ciudad, ni nombres de personas reales.</li>
+    </ul>
+    <aside class="notes">
+      <p>[2 min] Partimos por el contexto de uso, porque es el que menos se entiende y el que más se nota.</p>
+      <p>La herramienta lo usa en los tres pasos. Al comprender, para elegir el sentido de cada palabra. Al componer, para decidir qué aparece y qué se destaca. Al producir, para que el dibujo se parezca al lugar y a quien lo va a mirar.</p>
+      <p>Ejemplo para decir en voz alta: «¿Dónde está la caja?». Sin contexto, sale una caja de cartón. En un supermercado o en un banco, la caja es donde se paga. Es la misma frase; lo que cambia es el contexto.</p>
+      <p>Cinco cosas que conviene escribir: (1) el ámbito, con nombres concretos y no categorías generales; (2) las personas que van a usar los pictogramas, sin diagnóstico, basta describir a quiénes va dirigida; (3) qué necesitan comunicar, para que distinga un pedido de un aviso o de un comentario; (4) dónde se van a ver, porque la herramienta no lo adivina: si no lo escriben, no lo considera; (5) las palabras que en ese ámbito significan algo especial.</p>
+      <p>Y lo que no va: el aspecto del dibujo (eso es el estilo visual), la ciudad (ya está en el campo del lugar) y, sobre todo, nombres o datos de personas reales. Este texto viaja con cada frase al servicio que dibuja. Basta describir el tipo de situación. Esto conecta con los acuerdos del principio.</p>
+    </aside>
+  </section>
+
+  <!-- PUNTO 1: UN EJEMPLO DE CONTEXTO DE USO -->
+  <section class="light" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);"><span class="num" style="background:var(--p-purple); color:#fff;">1</span>CONTEXTO DE USO · UN EJEMPLO</span>
+    <h3>Librería «Consulta Médica»</h3>
+    <p class="sample">Consultas médicas, salas de urgencia, centros de salud familiar (CESFAM), odontología y farmacias. Diseñada para que pacientes con barreras comunicativas, personas autistas o adultos mayores puedan expresar síntomas, localizar dolor, informar alergias y comprender procedimientos clínicos o pautas de medicación sin ambigüedad ni estrés adicional. <span class="add fragment">Los pictogramas se imprimen en tarjetas plastificadas para usarlas en la sala de espera y en el box de atención. «Tomar» se refiere siempre a tomar un medicamento.</span></p>
+    <p class="fragment" style="font-size:22px; margin-top:0.8em;"><strong>Para probarlo:</strong> escribe dos o tres frases que se presten a confusión, como «Me tengo que tomar esto», y mira qué entendió la herramienta en <span class="green" style="font-weight:700;">Comprender</span>.</p>
+    <aside class="notes">
+      <p>[1,5 min] Este es el contexto de uso real de una librería de la comunidad. Leerlo en voz alta, despacio. Fíjense que tiene el ámbito con nombres concretos, las personas y lo que necesitan comunicar.</p>
+      <p>Le faltan dos de los cinco: dónde se van a ver y las palabras con un sentido especial. [Avanzar] Lo destacado es lo que se le podría agregar: dos oraciones bastan.</p>
+      <p>[Avanzar] Cómo saber si funciona: escribir dos o tres frases ambiguas del ámbito y revisar el primer paso, Comprender. Si eligió mal el sentido, no se corrige la frase: se agrega al contexto lo que faltaba y se vuelven a crear esas frases.</p>
+      <p>Para el trabajo de hoy: lo que van a pensar en papel en «El encargo» (quién, dónde, qué pasa) es la materia prima de su contexto de uso.</p>
+    </aside>
   </section>
 
   <!-- PUNTO 2: UNA FRASE, CUATRO ESTILOS (cada avance cambia el estilo) -->
@@ -522,11 +596,11 @@
           <figcaption>1 de 4 · Color plano</figcaption>
         </figure>
         <figure class="fragment">
-          <img src="img/estilo-2-senaletica.webp" alt="La misma frase como señal en blanco y negro: una figura junto al paso de cebra, ojos azules con flechas hacia ambos lados y dos autos">
+          <img src="img/estilo-2-senaletica.webp" alt="La misma frase como señal: una figura azul de frente sobre el paso de cebra, flechas azules hacia ambos lados y un auto negro a cada lado">
           <figcaption>2 de 4 · Señalética</figcaption>
         </figure>
         <figure class="fragment">
-          <img src="img/estilo-3-acuarela.webp" alt="La misma frase como dibujo a mano con acuarela: un joven mira hacia un lado, flechas azules a ambos lados y dos autos tachados">
+          <img src="img/estilo-3-acuarela.webp" alt="La misma frase como dibujo a mano con acuarela: un joven de espaldas con mochila verde gira la cabeza a ambos lados, con flechas hacia cada lado y un auto azul y uno rojo acercándose">
           <figcaption>3 de 4 · Dibujo a mano</figcaption>
         </figure>
         <figure class="fragment">
@@ -535,6 +609,55 @@
         </figure>
       </div>
     </div>
+    <aside class="notes">
+      <p>[1 min] Ahora el segundo recuadro, el estilo visual. Antes de explicar cómo se escribe, miren cuánto pesa.</p>
+      <p>Es la misma frase, con el mismo contexto. [Avanzar tres veces, sin apuro] Señalética, dibujo a mano, fotográfico. Lo único que cambió fue el texto del estilo visual.</p>
+      <p>Pregunta para dejar en el aire, sin responder: ¿cuál de estos le serviría a la persona en la que están pensando? No hay uno correcto; depende de para quién y para qué. Por eso el estilo lo decide quien conoce a la persona, no la herramienta.</p>
+    </aside>
+  </section>
+
+  <!-- PUNTO 2: CÓMO SE ESCRIBE UN BUEN ESTILO VISUAL -->
+  <section class="light" data-transition="slide">
+    <span class="label" style="color:var(--p-purple);"><span class="num" style="background:var(--p-purple); color:#fff;">2</span>ESTILO VISUAL</span>
+    <h3>Un buen estilo visual</h3>
+    <p style="font-size:23px; opacity:0.8;">Si no se le dice otra cosa, la herramienta agrega letras, caras, sombras, suelos y adornos. Hay que decir lo que quieres y lo que no.</p>
+    <ul class="ingr">
+      <li><strong>Un estilo conocido</strong>«Como las señales de un aeropuerto», «dibujo plano de colores», «dibujo a lápiz».</li>
+      <li><strong>El tipo de formas</strong>Formas simples y redondeadas, o trazo a mano. Más frío o más cálido.</li>
+      <li><strong>Los colores</strong>De tres a cinco, sin degradados, fondo blanco. Un color para la persona, otro para el objeto.</li>
+      <li><strong>La figura humana</strong>Simple: sin cara detallada, sin dedos, sin ropa particular. Que no se parezca a nadie.</li>
+      <li><strong>La composición</strong>Una sola idea, al centro, con harto espacio en blanco alrededor.</li>
+      <li class="no"><strong>Lo que no quieres</strong>Sin letras, sin texturas, sin sombras, sin profundidad, sin suelo, sin marcos.</li>
+    </ul>
+    <aside class="notes">
+      <p>[2 min] El estilo visual es una instrucción escrita que define cómo se verán todos los dibujos de la librería. Pesa sobre todo en el último paso, Producir.</p>
+      <p>Lo primero que hay que saber: si uno no le dice nada, la inteligencia artificial tiende a llenar el dibujo de cosas que estorban la lectura: letras dentro de la imagen, caras muy expresivas, sombras, profundidad, suelos, marcos, adornos. Por eso un buen estilo dice lo que uno quiere y también lo que no quiere.</p>
+      <p>Seis ingredientes: (1) un estilo conocido como referencia, con palabras comunes; (2) el tipo de formas, que define si el pictograma se siente más frío o más cálido; (3) pocos colores, planos, sobre blanco, y ayuda asignar un color a cada cosa; (4) la figura humana, que es lo que más influye en que el pictograma se entienda: simple, sin cara detallada, sin dedos, sin ropa particular, para que no se parezca a nadie en especial; (5) la composición, una sola idea al centro con espacio alrededor, y si la frase tiene pasos, pedir que el orden se entienda; (6) lo que no quieres, que pesa tanto como todo lo anterior.</p>
+      <p>Si alguien pregunta por la palabra «prompt»: es esto mismo, la instrucción escrita para la inteligencia artificial.</p>
+    </aside>
+  </section>
+
+  <!-- PUNTO 2: UN EJEMPLO DE ESTILO VISUAL -->
+  <section class="light" data-transition="slide">
+    <div class="shot-row">
+      <div style="flex:1;">
+        <span class="label" style="color:var(--p-purple);"><span class="num" style="background:var(--p-purple); color:#fff;">2</span>ESTILO VISUAL · UN EJEMPLO</span>
+        <h3>Estilo señalética</h3>
+        <p class="sample" style="font-size:18.5px;">Pictograma de estilo señalética pública, con figuras y objetos construidos solo con primitivas geométricas (círculos, rectángulos y formas redondeadas), de precisión limpia y sin trazos manuales. Colores planos y saturados, máximo cinco, sobre fondo blanco, con un color distinto para la persona, el objeto y la acción. La figura humana es una síntesis esencial de postura, sin rostro, sin dedos y sin ropa específica. Composición centrada, con amplio espacio negativo. Evitar texto sobre la imagen, evitar texturas, evitar sombras, evitar perspectiva, evitar suelo y evitar elementos decorativos. Un solo concepto, claro y directo.</p>
+        <p style="font-size:20px; margin-top:0.6em; opacity:0.8;">Se puede copiar tal cual y ajustar según lo que vaya saliendo.</p>
+      </div>
+      <div class="styles" style="flex:0 0 36%;">
+        <figure style="width:100%;">
+          <img src="img/estilo-2-senaletica.webp" alt="La frase del cruce de calle en estilo señalética: una figura azul de frente sobre el paso de cebra, flechas azules hacia ambos lados y un auto negro a cada lado">
+        </figure>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>[1,5 min] Un ejemplo completo, que da pictogramas fáciles de leer en un tablero. Recorrerlo con el dedo y nombrar los seis ingredientes a medida que aparecen: el estilo conocido (señalética pública), las formas (geométricas, sin trazo a mano), los colores (planos, máximo cinco, uno por cosa), la figura humana (sin rostro, sin dedos, sin ropa), la composición (centrada, con espacio) y la lista de lo que se evita.</p>
+      <p>Se puede copiar tal cual en el recuadro y después ajustar mirando lo que sale. El estilo se afina: se escribe, se prueban dos o tres frases, se corrige.</p>
+      <p>Para comparar estilos, conviene abrir dos o tres librerías de la comunidad: ideas parecidas aparecen dibujadas de maneras muy distintas.</p>
+      <p>Transición: con la librería lista, ahora cada pictograma pasa por tres pasos.</p>
+    </aside>
   </section>
 
   <!-- PUNTO 3: COMPRENDER -->
@@ -586,33 +709,34 @@
   <section class="dark" data-transition="slide">
     <span class="label" style="color:var(--p-orange);">AHORA EN VIVO</span>
     <p class="big-q" style="max-width:88%;">«Antes de cruzar la calle mira para ambos lados para asegurarte que no vengan vehículos».</p>
-    <p style="font-size:2vw; margin-top:0.8em;">
+    <p style="font-size:25.6px; margin-top:0.8em;">
       <span class="green" style="font-weight:700;">Comprender</span> →
       <span class="orange" style="font-weight:700;">Componer</span> →
       <span class="blue" style="font-weight:700;">Producir</span>
     </p>
-    <p style="font-size:1.7vw; opacity:0.6;">Y después, la misma frase con otro contexto de uso.</p>
+    <p style="font-size:21.76px; opacity:0.6;">Y después, la misma frase con otro contexto de uso.</p>
   </section>
 
   <!-- UNA PERSONA INVENTADA (3 min) -->
   <section class="green" data-transition="slide">
     <span class="label" style="opacity:0.7;">EL CASO</span>
-    <h2 style="font-size:4.5vw;">Una persona<br>inventada</h2>
+    <h2 style="font-size:57.6px;">Una persona<br>inventada</h2>
     <p class="lead" style="margin-top:0.4em; max-width:90%;">
       Alguien que podría existir, hecho de pedazos de personas que has conocido, y de nadie en particular.
     </p>
-    <p style="font-size:1.8vw; opacity:0.8; margin-top:0.8em; max-width:85%;">
+    <p style="font-size:23.04px; opacity:0.8; margin-top:0.8em; max-width:85%;">
       Idealmente: una persona joven con dificultades de comunicación que sale del colegio y empieza a moverse sola por la ciudad, a hacer trámites, a trabajar.
     </p>
-    <p style="font-size:1.5vw; opacity:0.6; margin-top:0.4em;">
+    <p style="font-size:19.2px; opacity:0.6; margin-top:0.4em;">
       Si eso queda lejos de tu trabajo, elige a alguien más cercano.
     </p>
   </section>
 
   <!-- EL ENCARGO (10 min, stays on screen) -->
   <section class="light" data-transition="slide">
-    <span class="label" style="color:var(--p-purple);">ESCRIBE EN TU LIBRERÍA</span>
-    <h3 style="color:var(--p-dark); font-size:2.8vw;">El encargo</h3>
+    <span class="label" style="color:var(--p-purple);">DEFINE PARA QUIÉN ES TU LIBRERÍA</span>
+    <h3 style="color:var(--p-dark); font-size:35.84px;">El encargo</h3>
+    <p style="font-size:22px; opacity:0.7; margin:0;">En papel, antes de abrir la herramienta.</p>
     <ul class="brief-list">
       <li><strong>Quién.</strong> Un nombre inventado y una edad. Qué apoyo necesita para comunicarse.</li>
       <li><strong>Dónde y cuándo.</strong> Un lugar y un momento de su vida fuera del colegio: la micro, una oficina, el trabajo, el consultorio, la casa.</li>
@@ -620,6 +744,11 @@
       <li><strong>Las frases.</strong> Entre cinco y diez que esa persona necesita ahí. Una que siempre te haya costado representar.</li>
     </ul>
     <p class="small" style="margin-top:1.2em; opacity:0.4; color:var(--p-dark);">Sin nombres ni datos de personas reales.</p>
+    <aside class="notes">
+      <p>Esto se hace en papel, no en la herramienta. Es un trabajo previo: imaginar a la persona y la situación antes de tocar la pantalla.</p>
+      <p>Lo que salga de aquí es la materia prima de la librería: quién, dónde y qué pasa se convierten después en el contexto de uso, y lo que imaginen de cómo tienen que verse los dibujos para esa persona, en el estilo visual. Las frases son lo que van a escribir una por una.</p>
+      <p>Recordar: sin nombres ni datos de personas reales.</p>
+    </aside>
   </section>
 
   <!-- TRES PREGUNTAS GUÍA (15 min, stays on screen) -->
@@ -642,8 +771,8 @@
        ============================================================ -->
 
   <section class="dark" data-transition="fade" style="text-align:center; align-items:center;">
-    <h2 style="font-size:6vw; opacity:0.3;">Pausa</h2>
-    <p style="font-size:2vw; opacity:0.3;">Volvemos a las 18:05</p>
+    <h2 style="font-size:76.8px; opacity:0.3;">Pausa</h2>
+    <p style="font-size:25.6px; opacity:0.3;">Volvemos a las 18:05</p>
   </section>
 
   <!-- ============================================================
@@ -653,7 +782,7 @@
   <!-- APERTURA PARTE 2 (5 min) -->
   <section class="dark" data-transition="slide">
     <span class="label" style="color:var(--p-green);">PARTE 2</span>
-    <h2 style="font-size:5vw;">Conversación<br>entre colegas</h2>
+    <h2 style="font-size:64px;">Conversación<br>entre colegas</h2>
     <p class="lead" style="opacity:0.7; margin-top:0.4em;">
       Sobre cómo debería funcionar PICTOS.net,<br>
       a partir de lo que saben y de lo que acaban de probar.
@@ -663,7 +792,7 @@
   <!-- RELATOS (25 min) -->
   <section class="blue" data-transition="slide">
     <span class="label" style="opacity:0.7;">RELATOS</span>
-    <h2 style="font-size:4vw;">Una situación que<br>recuerden de su<br>trabajo con pictogramas.</h2>
+    <h2 style="font-size:51.2px;">Una situación que<br>recuerden de su<br>trabajo con pictogramas.</h2>
     <p class="lead" style="margin-top:0.5em; opacity:0.85; max-width:90%;">
       Donde un pictograma, hecho con cualquier herramienta, les dio un resultado que no esperaban. Lo bueno, lo malo y lo que les enseñó algo.
     </p>
@@ -731,7 +860,7 @@
 
   <!-- PREGUNTA DE CIERRE ESPECULATIVA -->
   <section class="dark" data-transition="slide" style="align-items:center; text-align:center;">
-    <p class="big-q" style="color:var(--p-pink); max-width:80%; margin:0 auto; font-size:3.5vw;">
+    <p class="big-q" style="color:var(--p-pink); max-width:80%; margin:0 auto; font-size:44.8px;">
       ¿Qué se podría perder si una herramienta así pasara a ser la manera habitual de hacer pictogramas?
     </p>
   </section>
@@ -743,8 +872,8 @@
   <!-- REVISIÓN DE LIBRERÍA -->
   <section class="light" data-transition="slide">
     <span class="label" style="color:var(--p-purple);">REVISIÓN</span>
-    <h2 style="font-size:4.5vw; color:var(--p-dark);">Una librería<br>completa</h2>
-    <p style="font-size:2vw; color:var(--p-dark); opacity:0.7; max-width:80%; margin-top:0.4em;">
+    <h2 style="font-size:57.6px; color:var(--p-dark);">Una librería<br>completa</h2>
+    <p style="font-size:25.6px; color:var(--p-dark); opacity:0.7; max-width:80%; margin-top:0.4em;">
       Miremos una librería entera, no pictogramas sueltos. ¿Qué se nota viéndola así? ¿Qué le falta, qué le sobra, qué tendría que cambiar?
     </p>
   </section>
@@ -752,10 +881,10 @@
   <!-- ACTIVACIÓN -->
   <section class="orange" data-transition="slide">
     <span class="label" style="opacity:0.7;">DEL PICTOGRAMA AL USO</span>
-    <p class="question-text" style="margin-top:0.3em; font-size:3vw;">
+    <p class="question-text" style="margin-top:0.3em; font-size:38.4px;">
       Ya tenemos los pictogramas hechos. ¿Qué falta para que le sirvan de verdad a esta persona, en ese lugar y en ese momento?
     </p>
-    <p class="question-followup" style="font-size:2.6vw;">
+    <p class="question-followup" style="font-size:33.28px;">
       ¿En qué se tendrían que convertir?
     </p>
   </section>
@@ -767,8 +896,8 @@
   <!-- CIERRE -->
   <section class="dark" data-transition="zoom" style="text-align:center; align-items:center;">
     <img class="pictos-logo-big" src="pictos-logo.svg" alt="Logo PICTOS" style="margin-bottom:0.3em;">
-    <h2 style="text-align:center; font-size:5vw;">Gracias.</h2>
-    <p style="font-size:2vw; font-weight:300; opacity:0.5; text-align:center; margin-top:0.5em;">
+    <h2 style="text-align:center; font-size:64px;">Gracias.</h2>
+    <p style="font-size:25.6px; font-weight:300; opacity:0.5; text-align:center; margin-top:0.5em;">
       pictos.net
     </p>
   </section>
@@ -777,6 +906,7 @@
 </div><!-- /.reveal -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/notes/notes.min.js"></script>
 <script>
   Reveal.initialize({
     hash: true,
@@ -791,7 +921,8 @@
     display: 'flex',
     controls: true,
     progress: true,
-    history: true
+    history: true,
+    plugins: [ RevealNotes ]   // tecla S: vista de presentador con notas
   });
 </script>
 </body>
