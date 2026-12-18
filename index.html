@@ -103,7 +103,8 @@
     /* --- Backgrounds --- */
     section.purple { background: var(--p-purple); color: var(--p-white); }
     section.blue   { background: var(--p-blue);   color: var(--p-white); }
-    section.green  { --p-green: #064e3b; background: var(--p-green);  color: var(--p-white); }
+    section.green  { --p-green: #03382a; background: var(--p-green);  color: var(--p-white); }
+    section.green :is(.label, .question-followup) { opacity: 1; }
     section.orange { background: var(--p-orange); color: var(--p-white); }
     section.pink   { background: var(--p-pink);   color: var(--p-white); }
     section.dark   { background: var(--p-dark);   color: var(--p-white); }
@@ -719,15 +720,15 @@
 
   <!-- UNA PERSONA INVENTADA (3 min) -->
   <section class="green" data-transition="slide">
-    <span class="label" style="opacity:0.7;">EL CASO</span>
+    <span class="label">EL CASO</span>
     <h2 style="font-size:57.6px;">Una persona<br>inventada</h2>
     <p class="lead" style="margin-top:0.4em; max-width:90%;">
       Alguien que podría existir, hecho de pedazos de personas que has conocido, y de nadie en particular.
     </p>
-    <p style="font-size:23.04px; opacity:0.8; margin-top:0.8em; max-width:85%;">
+    <p style="font-size:23.04px; margin-top:0.8em; max-width:85%;">
       Idealmente: una persona joven con dificultades de comunicación que sale del colegio y empieza a moverse sola por la ciudad, a hacer trámites, a trabajar.
     </p>
-    <p style="font-size:19.2px; opacity:0.6; margin-top:0.4em;">
+    <p style="font-size:19.2px; margin-top:0.4em;">
       Si eso queda lejos de tu trabajo, elige a alguien más cercano.
     </p>
   </section>
